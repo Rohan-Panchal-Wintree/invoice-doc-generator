@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lumzair Invoice {{orderNumber}}</title>
+    <link rel="stylesheet" href="/template-assets/lumzair/invoice.css" />
+  </head>
+
+  <body>
+    <main class="invoice">
+      <!-- Header -->
+      <header class="invoice-header">
+        <div class="company">
+          <div class="brand">
+            <img src="/template-assets/lumzair/assets/logo.png" alt="Lumzair" />
+          </div>
+
+          <h2>Nextbyte Media Ltd</h2>
+
+          <p>
+            Trachoniou, 6B Agia Varvara,<br />
+            2560, Nicosia, Cyprus
+          </p>
+
+          <p>support@lumzair.com</p>
+        </div>
+
+        <div class="invoice-details">
+          <h1>INVOICE</h1>
+
+          <dl>
+            <dt>Invoice Number</dt>
+            <dd>{{invoiceNumber}}</dd>
+
+            <dt>Invoice Date</dt>
+            <dd>{{invoiceDate}}</dd>
+
+            <dt>Order Number</dt>
+            <dd>{{orderNumber}}</dd>
+
+            <dt>Order Date</dt>
+            <dd>{{orderDate}}</dd>
+
+            <dt>Payment Status</dt>
+            <dd class="paid">{{paymentStatus}}</dd>
+
+            <dt>Payment Method</dt>
+            <dd>{{paymentMethod}}</dd>
+          </dl>
+        </div>
+      </header>
+
+      <!-- Addresses -->
+      <section class="addresses">
+        <div class="address-card">
+          <h3 class="section-heading">
+            <span class="heading-icon">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M20 21a8 8 0 0 0-16 0"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+            </span>
+            <span>BILLING ADDRESS</span>
+          </h3>
+
+          <strong>{{customerName}}</strong>
+
+          <p>
+            {{address}} {{#if country}}
+            <br />{{country}} {{/if}}
+          </p>
+
+          <p>{{phone}}</p>
+          <p>{{customerEmail}}</p>
+        </div>
+
+        <div class="address-card">
+          <h3>▣ &nbsp; SHIPPING ADDRESS</h3>
+
+          <strong>{{customerName}}</strong>
+
+          <p>
+            {{address}} {{#if country}}
+            <br />{{country}} {{/if}}
+          </p>
+
+          <p>{{phone}}</p>
+          <p>{{customerEmail}}</p>
+        </div>
+      </section>
+
+      <!-- Delivery information -->
+      <section class="delivery-grid">
+        <div class="delivery-cell">
+          <span class="delivery-icon">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M10 17h4V5H2v12h3"></path>
+              <path d="M14 9h4l4 4v4h-3"></path>
+              <circle cx="7.5" cy="17.5" r="2.5"></circle>
+              <circle cx="16.5" cy="18.5" r="2.5"></circle>
+            </svg>
+          </span>
+          <strong>DELIVERY METHOD</strong>
+          <p>{{deliveryMethod}}</p>
+        </div>
+
+        <div class="delivery-cell">
+          <span class="delivery-icon">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M8 2v4"></path>
+              <path d="M16 2v4"></path>
+              <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+              <path d="M3 10h18"></path>
+            </svg>
+          </span>
+          <strong>ESTIMATED DELIVERY</strong>
+          <p>{{estimatedDelivery}}</p>
+        </div>
+
+        <div class="delivery-cell">
+          <span class="delivery-icon">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="m9 12 2 2 4-4"></path>
+            </svg>
+          </span>
+          <strong>ORDER STATUS</strong>
+          <p>{{orderStatus}}</p>
+        </div>
+
+        <div class="delivery-cell">
+          <span class="delivery-icon">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M20 7 7 20"></path>
+              <path d="M14 7h6v6"></path>
+              <path d="M3.5 7.5a4 4 0 0 1 5.7 0l1.8 1.8"></path>
+              <path d="M12.9 13.1l1.9 1.9a4 4 0 1 1-5.7 5.7l-1.8-1.8"></path>
+            </svg>
+          </span>
+          <strong>TRACKING ID</strong>
+          <p>{{trackingId}}</p>
+        </div>
+      </section>
+
+      <!-- Products -->
+      <section class="items-section">
+        <table class="items-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>PRODUCT</th>
+              <th>QTY</th>
+              <th>UNIT PRICE</th>
+              <th>TOTAL</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            {{#each items}}
+            <tr>
+              <td>{{number}}</td>
+
+              <td class="product-name">{{name}}</td>
+
+              <td>{{quantity}}</td>
+              <td>{{money unitPrice ../currency}}</td>
+              <td>{{money total ../currency}}</td>
+            </tr>
+            {{/each}}
+          </tbody>
+        </table>
+
+        <div class="totals">
+          <div>
+            <span>Subtotal</span>
+            <span>{{money subtotal currency}}</span>
+          </div>
+
+          <div>
+            <span>Shipping</span>
+            <span>{{money shipping currency}}</span>
+          </div>
+
+          <div class="grand-total">
+            <strong>TOTAL</strong>
+            <strong>{{money total currency}}</strong>
+          </div>
+
+          <div class="amount-due">
+            <strong>AMOUNT DUE</strong>
+            <strong>{{money amountDue currency}}</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- Notes -->
+      <section class="notes">
+        <strong>Notes:</strong>
+
+        <p>Thank you for shopping with Lumzair.</p>
+
+        <p>
+          If you have any questions, feel free to contact us at
+          support@lumzair.com.
+        </p>
+      </section>
+
+      <!-- Benefits -->
+      <section class="benefits">
+        <div>
+          <strong>Quality Products</strong>
+          <p>We ensure premium quality for all products.</p>
+        </div>
+
+        <div>
+          <strong>Customer Support</strong>
+          <p>We're here to help you anytime.</p>
+        </div>
+
+        <div>
+          <strong>Secure Payments</strong>
+          <p>Your payment information is safe.</p>
+        </div>
+
+        <div>
+          <strong>Reliable Delivery</strong>
+          <p>Delivered with care.</p>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="invoice-footer">
+        <h2>Thank you for your order!</h2>
+
+        <p>
+          Nextbyte Media Ltd | Trachoniou, 6B Agia Varvara, 2560, Nicosia,
+          Cyprus
+        </p>
+
+        <p>support@lumzair.com</p>
+      </footer>
+    </main>
+  </body>
+</html>

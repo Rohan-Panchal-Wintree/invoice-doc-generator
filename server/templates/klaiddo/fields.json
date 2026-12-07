@@ -1,0 +1,18 @@
+{
+  "requiredFields": [
+    { "key": "invoiceNumber", "label": "Invoice Number", "excelHeader": "Invoice Number", "aliases": ["Invoice ID", "Invoice No"] },
+    { "key": "date", "label": "Transaction Date", "excelHeader": "Date", "aliases": ["Transaction Date"] },
+    { "key": "amount", "label": "Amount", "excelHeader": "Amount", "aliases": ["Total", "Order Amount"] },
+    { "key": "currency", "label": "Currency", "excelHeader": "Currency", "aliases": ["Currency Code"] },
+    { "key": "customerName", "label": "Customer Name", "excelHeader": "Customer Name", "aliases": ["Full Name", "Billed To"] },
+    { "key": "customerEmail", "label": "Customer Email", "excelHeader": "Customer Email", "aliases": ["Email", "E-mail"] },
+    { "key": "address", "label": "Billing Address", "excelHeader": "Address", "aliases": ["Billing Address"] },
+    { "key": "items", "label": "Products", "excelHeader": "Products", "aliases": ["Product", "Services"] }
+  ],
+  "optionalFields": [
+    { "key": "time", "label": "Time", "excelHeader": "Time", "aliases": ["Transaction Time"] },
+    { "key": "paymentMethod", "label": "Payment Method", "excelHeader": "Payment Method", "aliases": ["Card Type"] },
+    { "key": "customerPhone", "label": "Phone", "excelHeader": "Phone", "aliases": ["Customer Phone", "Phone Number"] },
+    { "key": "transactionId", "label": "Transaction ID", "excelHeader": "Transaction ID", "aliases": ["Payment Transaction ID"] }
+  ]
+}

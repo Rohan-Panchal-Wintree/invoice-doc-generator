@@ -1,0 +1,504 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --blue: #0643e8;
+  --deep-blue: #0030d3;
+  --border: #a6b9ed;
+  --text: #101525;
+}
+
+body {
+  margin: 0;
+  background: #e8eef8;
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.invoice {
+  width: 940px;
+  min-height: 1320px;
+  margin: 24px auto;
+  padding: 36px;
+  background: #fff;
+  box-shadow: 0 12px 45px rgba(15, 35, 85, 0.12);
+}
+
+.invoice-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  padding-bottom: 24px;
+  border-bottom: 2px solid var(--blue);
+}
+
+.brand {
+  color: var(--deep-blue);
+  font-size: 54px;
+  font-weight: 800;
+  letter-spacing: -3px;
+  line-height: 1.1;
+}
+
+.brand span {
+  color: #ff9a00;
+  font-size: 24px;
+  vertical-align: top;
+}
+
+.company h2 {
+  margin: 20px 0 10px;
+  font-size: 22px;
+}
+
+.company p {
+  margin: 7px 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.invoice-details h1 {
+  margin: 0 0 24px;
+  color: var(--deep-blue);
+  font-size: 44px;
+  text-align: right;
+}
+
+.invoice-details dl {
+  display: grid;
+  grid-template-columns: 170px 1fr;
+  gap: 8px 16px;
+  margin: 0;
+  font-size: 15px;
+}
+
+.invoice-details dt {
+  font-weight: 700;
+}
+
+.invoice-details dd {
+  margin: 0;
+}
+
+.paid {
+  color: #09a42a;
+  font-weight: 700;
+}
+
+.addresses {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-top: 22px;
+}
+
+.address-card {
+  min-height: 192px;
+  padding: 20px 24px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.address-card h3 {
+  margin: 0 0 14px;
+  color: var(--blue);
+  font-size: 17px;
+}
+
+.address-card strong {
+  font-size: 16px;
+}
+
+.address-card p {
+  margin: 6px 0;
+  font-size: 15px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.delivery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 18px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.delivery-cell {
+  min-height: 115px;
+  padding: 14px 8px;
+  text-align: center;
+  border-right: 1px solid var(--border);
+}
+
+.delivery-cell:last-child {
+  border-right: 0;
+}
+
+.delivery-icon {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--blue);
+  font-size: 30px;
+}
+
+.delivery-cell strong {
+  display: block;
+  color: var(--blue);
+  font-size: 13px;
+}
+
+.delivery-cell p {
+  margin: 8px 0 0;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.items-section {
+  margin-top: 22px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.items-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.items-table thead {
+  background: var(--blue);
+  color: white;
+}
+
+.items-table th {
+  padding: 14px 8px;
+  font-size: 14px;
+}
+
+.items-table th:first-child {
+  width: 48px;
+}
+
+.items-table th:nth-child(3) {
+  width: 90px;
+}
+
+.items-table th:nth-child(4),
+.items-table th:nth-child(5) {
+  width: 125px;
+}
+
+.items-table td {
+  padding: 20px 10px;
+  border-bottom: 1px solid #d2d9e9;
+  text-align: center;
+  font-size: 15px;
+}
+
+.items-table td.product-name {
+  text-align: left;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.totals {
+  width: 45%;
+  margin-left: auto;
+}
+
+.totals > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 11px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.totals > div:last-child {
+  border-bottom: 0;
+}
+
+.grand-total {
+  background: #e5edff;
+  color: var(--deep-blue);
+  font-size: 20px;
+}
+
+.amount-due {
+  background: #fff0df;
+  color: #e96800;
+  font-size: 18px;
+}
+
+.notes {
+  margin: 22px 4px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.notes strong {
+  color: var(--blue);
+}
+
+.notes p {
+  margin: 3px 0;
+}
+
+.benefits {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.benefits div {
+  padding: 16px;
+  border-right: 1px solid var(--border);
+}
+
+.benefits div:last-child {
+  border-right: 0;
+}
+
+.benefits strong {
+  color: var(--blue);
+  font-size: 13px;
+}
+
+.benefits p {
+  margin-bottom: 0;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.invoice-footer {
+  margin-top: 24px;
+  padding: 22px;
+  border-radius: 14px;
+  background: #e9f0ff;
+  text-align: center;
+}
+
+.invoice-footer h2 {
+  margin: 0 0 10px;
+  color: var(--deep-blue);
+  font-size: 27px;
+}
+
+.invoice-footer p {
+  margin: 5px 0;
+  font-size: 14px;
+}
+
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+/* Lumzair A4 branded design - shared across browser and PDF. */
+html {
+  background: #eef3fa;
+}
+body {
+  margin: 0;
+  background: #eef3fa;
+}
+.invoice {
+  width: 210mm;
+  height: 297mm;
+  min-height: 297mm;
+  margin: 0 auto;
+  box-sizing: border-box;
+
+  background-color: #fff;
+  background-image: url("/template-assets/lumzair/assets/background.png");
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.brand {
+  line-height: 1;
+  letter-spacing: normal;
+}
+.brand img {
+  display: block;
+  width: 210px;
+  height: 83px;
+  object-fit: contain;
+  object-position: left center;
+}
+.invoice-header {
+  gap: 20px;
+  padding-bottom: 13px;
+}
+.company h2 {
+  margin-top: 8px;
+}
+.invoice-details h1 {
+  font-size: 34px;
+  margin: 0 0 14px;
+}
+.invoice-details dl {
+  grid-template-columns: 122px 1fr;
+  gap: 6px 9px;
+  font-size: 12px;
+}
+.addresses {
+  margin-top: 14px;
+  gap: 12px;
+}
+.address-card {
+  min-height: 0;
+  padding: 11px 13px;
+}
+.address-card h3 {
+  font-size: 13px;
+  margin-bottom: 7px;
+}
+.address-card strong,
+.address-card p {
+  font-size: 11px;
+}
+.delivery-grid {
+  margin-top: 12px;
+}
+.delivery-cell {
+  min-height: 0;
+  padding: 9px 5px;
+}
+.delivery-cell strong {
+  font-size: 10px;
+}
+.delivery-cell p {
+  font-size: 11px;
+}
+.delivery-icon {
+  margin-bottom: 5px;
+}
+.delivery-icon svg {
+  width: 17px;
+  height: 17px;
+}
+.items-section {
+  margin-top: 13px;
+}
+.items-table th {
+  padding: 9px 6px;
+  font-size: 11px;
+}
+.items-table td {
+  padding: 10px 7px;
+  font-size: 11px;
+}
+.items-table th:nth-child(4),
+.items-table th:nth-child(5) {
+  width: 94px;
+}
+.items-table th:nth-child(3) {
+  width: 59px;
+}
+.totals > div {
+  padding: 8px 10px;
+  font-size: 11px;
+}
+.totals .grand-total,
+.totals .amount-due {
+  font-size: 14px;
+}
+.notes {
+  margin: 11px 4px;
+  font-size: 11px;
+}
+.benefits {
+  border-radius: 9px;
+}
+.benefits div {
+  padding: 9px;
+}
+.benefits strong {
+  font-size: 10px;
+}
+.benefits p {
+  font-size: 9px;
+}
+.invoice-footer {
+  position: absolute;
+  bottom: 11mm;
+  left: 13mm;
+  right: 13mm;
+  margin: 0;
+  padding: 10px 13px;
+  background: transparent;
+  border-radius: 0;
+  text-align: center;
+}
+.invoice-footer h2 {
+  font-size: 19px;
+  margin: 0 0 5px;
+}
+.invoice-footer p {
+  font-size: 10px;
+  margin: 3px 0;
+}
+
+/* Shared A4 layout: HTML preview and Playwright PDF use the same geometry. */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: #eef3fa;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+/* .invoice {
+  box-sizing: border-box;
+  position: relative;
+  width: 210mm;
+  height: 297mm;
+  min-height: 297mm;
+  max-width: none;
+  margin: 0 auto;
+  padding: 14mm 11mm 42mm;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background-color: #fff;
+  background-image: url("/template-assets/lumzair/assets/background.png");
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  background-position: center;
+} */
+
+.invoice {
+  width: 210mm;
+  height: 297mm;
+  min-height: 297mm;
+
+  margin: 0;
+  box-sizing: border-box;
+
+  background-image: url("/template-assets/lumzair/assets/background.png");
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+@page {
+  size: A4;
+  margin: 0;
+}
+@media print {
+  html,
+  body {
+    background: #fff;
+  }
+  .invoice {
+    margin: 0 auto;
+  }
+}

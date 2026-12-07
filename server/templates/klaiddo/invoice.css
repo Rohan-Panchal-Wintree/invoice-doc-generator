@@ -1,0 +1,24 @@
+@page { size: A4; margin: 0; }
+:root { --gold: #e8ac36; --bg:#1f1f21; --line:#c8c8c8; }
+* {box-sizing:border-box;}
+html,body {margin:0;padding:0;width:210mm;background:var(--bg);color:#f5f5f5;font-family:Arial,Helvetica,sans-serif;}
+.invoice-page {position:relative; width:210mm; height:296.5mm; min-height:0; padding:28mm 13mm 25mm; background:var(--bg); overflow:hidden; isolation:isolate;}
+.invoice-art {position:absolute; top:0; left:0; width:210mm; height:297mm; object-fit:fill; z-index:-1; pointer-events:none;}
+.invoice-header {display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #a8a8a8;padding-bottom:5mm;}
+h1 {margin:0;color:var(--gold);font-size:45pt;line-height:1;font-weight:800;letter-spacing:.5px;}
+.invoice-id {margin:2mm 0 0;font-size:15pt;letter-spacing:.2px}.invoice-id span {color:var(--gold);font-weight:400;}
+.company {max-width:45%;text-align:center;padding-top:1mm}.company span {font-size:10pt}.company h2 {margin:2mm 0 0;font-size:17pt;letter-spacing:.6px}.company p {margin:0;font-size:9.5pt;line-height:1.25;color:#d2d2d2;}
+.customer-info {display:flex;justify-content:space-between;gap:20mm;min-height:46mm;padding:6mm 2mm 5mm;}
+.customer-info span {font-size:11pt}.billed h3 {margin:1mm 0;color:var(--gold);font-size:15pt}.billed div {font-size:9pt;line-height:1.35;}.billed .address {white-space:pre-line;max-width:74mm}.issue-date{text-align:center;min-width:42mm}.issue-date strong{display:block;margin-top:2mm;color:var(--gold);font-size:19pt;}
+.services-table {width:100%;border-collapse:collapse;table-layout:fixed;font-size:9.3pt;line-height:1.28;}
+.col-no{width:6.5%}.col-type{width:21%}.col-question{width:25.5%}.col-name{width:31%}.col-total{width:16%}
+.services-table th,.services-table td {border:1px solid var(--line);padding:3mm 2mm;vertical-align:middle;overflow-wrap:break-word;}
+.services-table thead th {padding:2mm 1mm;font-weight:400;text-align:center}.services-table th span {display:block;margin:auto;background:var(--gold);color:white;border-radius:30px;padding:1.8mm 1mm;white-space:nowrap;}
+.services-table tbody td:first-child{text-align:center}.services-table tbody td:nth-child(2){text-align:center}.services-table .center{text-align:center;font-weight:700}.services-table .service-name{text-align:center}.services-table .service-amount{text-align:center;white-space:nowrap;}
+.services-table .service-name div + div,.services-table .service-amount div+div{margin-top:3mm;}
+.invoice-bottom{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:14mm;padding-top:4mm;}
+.transaction{text-align:center;padding-top:4mm;font-size:12pt;font-weight:700}.transaction span{display:block}.transaction strong{display:block;color:var(--gold);font-size:21pt;line-height:1.15;}
+.totals>div{display:flex;justify-content:space-between;align-items:center;gap:6mm;padding:3mm 2mm;border-bottom:1px solid #9b9b9b;font-size:10pt;}.totals b{font-size:12pt;white-space:nowrap}.totals .grand{padding-top:4mm;font-size:12pt}.totals .grand b{color:var(--gold);font-size:21pt;}
+.footer{position:absolute;left:13mm;right:13mm;bottom:18mm;margin:0;z-index:1;}.klaiddo-logo{display:block;width:65mm;height:auto;object-fit:contain;}.footer-contacts{display:flex;justify-content:space-between;align-items:center;margin-top:4mm;font-size:11pt;}
+
+@media print {html,body {print-color-adjust:exact;-webkit-print-color-adjust:exact;}.invoice-page{break-inside:avoid;}}

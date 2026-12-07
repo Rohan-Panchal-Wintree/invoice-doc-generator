@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Klaiddo Invoice {{rawInvoiceNumber}}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+  <main class="invoice-page">
+    <img class="invoice-art" src="/template-assets/klaiddo/assets/background.png" alt="" aria-hidden="true">
+    <header class="invoice-header">
+      <section>
+        <h1>INVOICE</h1>
+        <p class="invoice-id"><strong>INVOICE ID:</strong> <span>#{{padInvoiceId orderNumber}}</span></p>
+      </section>
+      <section class="company">
+        <span>Company Name:</span>
+        <h2>VELMIRA LTD</h2>
+        <p>Kavo Gkreko 007, Building 475<br>paralimni, Famagusta, Cyprus</p>
+      </section>
+    </header>
+    <section class="customer-info">
+      <div class="billed">
+        <span>Billed to:</span>
+        <h3>{{customerName}}</h3>
+        <div>{{customerEmail}}</div>
+        {{#if customerPhone}}<div>{{customerPhone}}</div>{{/if}}
+        <div class="address">{{address}}</div>
+      </div>
+      <div class="issue-date"><span>Date:</span><strong>{{shortDate date}}</strong></div>
+    </section>
+    <table class="services-table">
+      <colgroup><col class="col-no"><col class="col-type"><col class="col-question"><col class="col-name"><col class="col-total"></colgroup>
+      <thead><tr><th><span>No</span></th><th><span>Service Type</span></th><th><span>Questions</span></th><th><span>Name</span></th><th><span>Total</span></th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Business Type</td><td>What best describes your organization?</td><td class="center">-</td><td class="center">-</td></tr>
+        <tr><td>2</td><td>Project Type</td><td>What type of website support do you need?</td><td class="center">-</td><td class="center">-</td></tr>
+        <tr><td>3</td><td>Primary Objective</td><td>What is your main goal?</td><td class="center">-</td><td class="center">-</td></tr>
+        <tr><td>4</td><td>Website Type</td><td>What type of website do you operate?</td><td class="center">-</td><td class="center">-</td></tr>
+        <tr><td>5</td><td>Support Level</td><td>What level of support do you prefer?</td><td class="center">-</td><td class="center">-</td></tr>
+        <tr><td>6</td><td>Maintenance Scope, Backup &amp; Protection</td><td>What level of ongoing maintenance is required?</td><td class="center">-</td><td class="center">-</td></tr>
+        <tr><td>7</td><td>Performance Level</td><td>How optimized should your website be?</td><td class="service-name">{{#each items}}<div>{{name}}</div>{{/each}}</td><td class="service-amount">{{#each items}}<div>{{money total ../currency}}</div>{{/each}}</td></tr>
+      </tbody>
+    </table>
+    <div class="invoice-bottom">
+      <div class="transaction"><span>Transaction ID:</span><strong>{{#if transactionId}}{{transactionId}}{{else}}-{{/if}}</strong></div>
+      <div class="totals"><div><strong>Sub Total:</strong><b>{{money subtotal currency}}</b></div><div><strong>Payment Method :</strong><span>{{#if paymentMethod}}{{paymentMethod}}{{else}}-{{/if}}</span></div><div class="grand"><strong>TOTAL :</strong><b>{{money amount currency}}</b></div></div>
+    </div>
+    <footer class="footer">
+      <img class="klaiddo-logo" src="/template-assets/klaiddo/assets/logo.png" alt="Klaiddo Digital Solutions">
+      <div class="footer-contacts"><span>◉ &nbsp;klaiddo.com</span><span>✉ &nbsp;support@klaiddo.com</span><span>☎ &nbsp;+441746730015</span></div>
+    </footer>
+  </main>
+</body>
+</html>

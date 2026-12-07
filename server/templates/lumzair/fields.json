@@ -1,0 +1,78 @@
+{
+  "website": "lumzair",
+  "name": "Lumzair",
+  "requiredFields": [
+    {
+      "key": "invoiceNumber",
+      "label": "Invoice / Order Number",
+      "excelHeader": "invoice Number"
+    },
+    {
+      "key": "date",
+      "label": "Transaction Date",
+      "excelHeader": "Date (MSK)"
+    },
+    {
+      "key": "customerName",
+      "label": "Customer Name",
+      "excelHeader": "Name"
+    },
+    {
+      "key": "customerEmail",
+      "label": "Customer Email",
+      "excelHeader": "E-mail"
+    },
+    {
+      "key": "address",
+      "label": "Billing Address",
+      "excelHeader": "Billing address"
+    },
+    {
+      "key": "currency",
+      "label": "Currency",
+      "excelHeader": "Currency"
+    },
+    {
+      "key": "amount",
+      "label": "Transaction Amount",
+      "excelHeader": "Amount"
+    },
+    {
+      "key": "items",
+      "label": "Products / Services",
+      "excelHeader": "Product name"
+    }
+  ],
+  "optionalFields": [
+    {
+      "key": "phone",
+      "label": "Phone",
+      "excelHeader": "Phone"
+    },
+    {
+      "key": "country",
+      "label": "Country",
+      "excelHeader": "Country"
+    },
+    {
+      "key": "paymentMethod",
+      "label": "Card Type / Payment Method",
+      "excelHeader": "Card type"
+    },
+    {
+      "key": "time",
+      "label": "Transaction Time",
+      "excelHeader": "Time"
+    },
+    {
+      "key": "shippingCost",
+      "label": "Shipping Cost",
+      "excelHeader": "shippingCost"
+    },
+    {
+      "key": "trackingId",
+      "label": "Tracking ID",
+      "excelHeader": "trackingId"
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Coderstask Invoice {{orderNumber}}</title>
+  <link rel="stylesheet" href="/template-assets/coderstask/invoice.css" />
+</head>
+<body>
+  <main class="invoice" aria-label="Coderstask invoice">
+    <!-- Full A4 artwork is provided by the site's assets folder. -->
+    <img class="page-background" src="/template-assets/coderstask/assets/background.png" alt="" aria-hidden="true" />
+    <div class="invoice-content">
+      <header>
+        <div class="invoice-banner">INVOICE</div>
+        <img class="brand-logo" src="/template-assets/coderstask/assets/logo.png" alt="Coderstask" />
+      </header>
+
+      <section class="parties">
+        <div class="bill-to">
+          <div class="field-label">Billed To :</div>
+          <strong class="customer-name">{{customerName}}</strong>
+          <div>{{customerEmail}}</div>
+          {{#if phone}}<div>{{phone}}</div>{{/if}}
+          <div class="billing-address">{{address}}{{#if country}}<br />{{country}}{{/if}}</div>
+        </div>
+        <div class="issuer">
+          <div class="field-label">Company Name:</div>
+          <strong class="company-name">CREATIAEPS LTD</strong>
+          <div class="order-heading">ORDER NO:</div>
+          <strong class="order-number">#{{padId orderNumber 10}}</strong>
+        </div>
+      </section>
+
+      <div class="invoice-date">Date: <span>{{shortDate date}}</span></div>
+
+      <section class="order-lines">
+        <table aria-label="Invoice items">
+          <colgroup><col class="col-description"><col class="col-price"><col class="col-qty"><col class="col-total"></colgroup>
+          <thead><tr><th>PRODUCT DESCRIPTION</th><th>PRICE</th><th>QTY</th><th>TOTAL</th></tr></thead>
+          <tbody>
+          {{#each items}}
+          <tr>
+            <td class="description">{{name}}</td>
+            <td>{{money unitPrice ../currency}}</td>
+            <td>{{quantity}}</td>
+            <td>{{money total ../currency}}</td>
+          </tr>
+          {{/each}}
+          </tbody>
+        </table>
+      </section>
+
+      <section class="invoice-summary">
+        <div class="payment-method">
+          <span>Payment methods:</span><span>{{paymentMethod}}</span><span>{{money total currency}}</span>
+        </div>
+        <div class="summary-line">
+          <div class="tracking"><span>TRACKING ID:</span><strong>{{trackingId}}</strong></div>
+          <div class="total"><strong>TOTAL</strong><strong>{{money total currency}}</strong></div>
+        </div>
+        <div class="tracking-action"><span class="tracking-pill">Track Order</span></div>
+      </section>
+
+      <footer class="invoice-footer">
+        <div class="contact"><div>support@coderstask.com</div><div>+(44)125 3260275</div></div>
+        <strong class="website">coderstask.com</strong>
+      </footer>
+    </div>
+  </main>
+</body>
+</html>
