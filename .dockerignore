@@ -1,0 +1,35 @@
+
+# Dependencies
+**/node_modules
+
+# Existing frontend builds
+client/dist
+
+# Git
+.git
+.gitignore
+
+# Environment files
+.env
+.env.*
+**/.env
+**/.env.*
+
+# Logs
+*.log
+**/*.log
+
+# Generated documents
+server/output
+server/outputs
+server/uploads
+server/temp
+server/tmp
+
+# Editor settings
+.vscode
+.idea
+
+# Operating system files
+.DS_Store
+Thumbs.db
