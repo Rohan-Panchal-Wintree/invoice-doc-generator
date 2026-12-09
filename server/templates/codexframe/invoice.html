@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Codexframe Invoice {{orderNumber}}</title><link rel="stylesheet" href="/template-assets/codexframe/invoice.css"></head>
+<body><main class="invoice">
+<h1>INVOICE</h1>
+<section class="parties">
+  <div class="customer">
+    <strong>{{customerName}}</strong>
+    <div>{{customerEmail}}</div>
+    <div class="billing-address">{{address}}</div>
+    {{#if phone}}<div>{{phone}}</div>{{/if}}
+  </div>
+  <div class="order">
+    <div>Order No:</div>
+    <strong>#{{padId orderNumber 9}}</strong>
+    <div class="date-label">Date:</div>
+    <div class="date js-eu-date">{{date}}</div>
+  </div>
+</section>
+<section class="lines">
+  <table>
+    <colgroup><col style="width:58%"><col style="width:10%"><col style="width:15%"><col style="width:17%"></colgroup>
+    <thead><tr><th>Item Description</th><th>Qty</th><th>Price</th><th>Total</th></tr></thead>
+    <tbody>{{#each items}}<tr><td>{{name}}</td><td>{{padId quantity 2}}</td><td>{{money unitPrice ../currency}}</td><td>{{money total ../currency}}</td></tr>{{/each}}</tbody>
+  </table>
+  <div class="summary">
+    <div class="payment">
+      <h2>PAYMENT INFORMATION:</h2>
+      <p>Tracking ID: <strong>{{trackingDisplay}}</strong></p>
+      <p>METHOD: <strong>{{paymentMethod}}</strong></p>
+    </div>
+    <div class="grand"><span>GRAND TOTAL</span><span class="colon">:</span><strong>{{money amount currency}}</strong></div>
+  </div>
+</section>
+</main>
+<script>
+(function(){
+  document.querySelectorAll('.js-eu-date').forEach(function(el){
+    var t = (el.textContent || '').trim();
+    var m = t.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (m) el.textContent = m[3] + '/' + m[2] + '/' + m[1];
+  });
+})();
+</script>
+</body></html>
