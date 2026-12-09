@@ -1,0 +1,78 @@
+{
+  "website": "musicct",
+  "name": "Musicct",
+  "requiredFields": [
+    {
+      "key": "invoiceNumber",
+      "label": "Invoice Number",
+      "excelHeader": "Invoice Number"
+    },
+    {
+      "key": "date",
+      "label": "Date",
+      "excelHeader": "Date"
+    },
+    {
+      "key": "amount",
+      "label": "Amount",
+      "excelHeader": "Amount"
+    },
+    {
+      "key": "currency",
+      "label": "Currency",
+      "excelHeader": "Currency"
+    },
+    {
+      "key": "customerName",
+      "label": "Customer Name",
+      "excelHeader": "Customer Name"
+    },
+    {
+      "key": "customerEmail",
+      "label": "Customer Email",
+      "excelHeader": "Customer Email"
+    },
+    {
+      "key": "address",
+      "label": "Address",
+      "excelHeader": "Address"
+    },
+    {
+      "key": "items",
+      "label": "Products",
+      "excelHeader": "Products"
+    }
+  ],
+  "optionalFields": [
+    {
+      "key": "paymentMethod",
+      "label": "Payment Method",
+      "excelHeader": "Payment Method"
+    },
+    {
+      "key": "trackingId",
+      "label": "Tracking ID",
+      "excelHeader": "Tracking ID"
+    },
+    {
+      "key": "unitPrices",
+      "label": "Unit Prices",
+      "excelHeader": "Unit Prices"
+    },
+    {
+      "key": "cardLast4",
+      "label": "Last 4 Digits",
+      "excelHeader": "Last 4 Digits"
+    },
+    {
+      "key": "verifiedPaymentStatus",
+      "label": "Verified Payment Status",
+      "excelHeader": "Verified Payment Status"
+    },
+    {
+      "key": "taxAmount",
+      "label": "Tax Amount",
+      "excelHeader": "Tax Amount"
+    }
+  ]
+}

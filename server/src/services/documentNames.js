@@ -27,6 +27,15 @@ function getInvoiceFilename(websiteId, transaction, isDraft = false) {
     throw new Error(`Unsupported website: ${websiteId}`);
   }
 
+  if (websiteId === "musicct") {
+    const order = String(transaction.invoiceNumber ?? "").trim().replace(/^INV-\d{4}-/i, "");
+    const clean = value => String(value).normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zA-Z0-9_-]+/g, "_").replace(/^_+|_+$/g, "");
+    const safeOrder = clean(order);
+    const safeName = clean(transaction.customerName ?? "");
+    if (!safeOrder || !safeName) throw new Error("Musicct order number and customer name are required.");
+    return `Musicct_Invoice_${safeOrder}_${safeName}${isDraft ? "-DRAFT" : ""}.pdf`;
+  }
+
   const invoiceNumber = getInvoiceNumber(transaction);
 
   const safeNumber = invoiceNumber.replace(/[^a-zA-Z0-9_-]/g, "_");

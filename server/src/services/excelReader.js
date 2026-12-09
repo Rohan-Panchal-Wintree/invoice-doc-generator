@@ -156,21 +156,30 @@ function moneyInCents(value) {
   return Math.round(value * 100);
 }
 
-function parseDateTime(value, separateTime) {
+function parseDateTime(value, separateTime, musicct = false) {
   let date = "";
   let time = "";
 
   if (value instanceof Date && !Number.isNaN(value.getTime())) {
     date = [
-      value.getFullYear(),
-      String(value.getMonth() + 1).padStart(2, "0"),
-      String(value.getDate()).padStart(2, "0"),
+      musicct ? value.getUTCFullYear() : value.getFullYear(),
+      String((musicct ? value.getUTCMonth() : value.getMonth()) + 1).padStart(
+        2,
+        "0",
+      ),
+      String(musicct ? value.getUTCDate() : value.getDate()).padStart(2, "0"),
     ].join("-");
 
     time = [
-      String(value.getHours()).padStart(2, "0"),
-      String(value.getMinutes()).padStart(2, "0"),
-      String(value.getSeconds()).padStart(2, "0"),
+      String(musicct ? value.getUTCHours() : value.getHours()).padStart(2, "0"),
+      String(musicct ? value.getUTCMinutes() : value.getMinutes()).padStart(
+        2,
+        "0",
+      ),
+      String(musicct ? value.getUTCSeconds() : value.getSeconds()).padStart(
+        2,
+        "0",
+      ),
     ].join(":");
   } else {
     const text = asText(value);
@@ -181,14 +190,34 @@ function parseDateTime(value, separateTime) {
     if (match) {
       date = match[1];
       time = match[2] || "";
+    } else if (musicct) {
+      const us = text.match(
+        /^(\d{1,2})[-/](\d{1,2})[-/](\d{4})(?:[ T](\d{1,2}):(\d{2})(?::(\d{2}))?)?$/,
+      );
+      if (us) {
+        const [, month, day, year, hour, minute, second] = us;
+        date = `${year}-${month.padStart(2, "0")}-${day.padStart(2, "0")}`;
+        if (
+          hour !== undefined &&
+          Number(hour) < 24 &&
+          Number(minute) < 60 &&
+          Number(second || 0) < 60
+        ) {
+          time = `${hour.padStart(2, "0")}:${minute}:${second || "00"}`;
+        }
+      }
     }
   }
 
   if (separateTime !== "" && separateTime != null) {
     if (separateTime instanceof Date) {
       time = [
-        String(separateTime.getHours()).padStart(2, "0"),
-        String(separateTime.getMinutes()).padStart(2, "0"),
+        String(
+          musicct ? separateTime.getUTCHours() : separateTime.getHours(),
+        ).padStart(2, "0"),
+        String(
+          musicct ? separateTime.getUTCMinutes() : separateTime.getMinutes(),
+        ).padStart(2, "0"),
       ].join(":");
     } else {
       const suppliedTime = asText(separateTime);
@@ -309,7 +338,8 @@ function parseItems(itemsValue, amount, shippingCost) {
   };
 }
 
-function parseTransaction(row, mapping, seenNumbers) {
+function parseTransaction(row, mapping, seenNumbers, websiteId) {
+  const musicct = websiteId === "musicct";
   const invoiceNumber = asText(getField(row, mapping, "invoiceNumber"));
 
   const customerName = asText(getField(row, mapping, "customerName"));
@@ -327,6 +357,7 @@ function parseTransaction(row, mapping, seenNumbers) {
   const { date, time } = parseDateTime(
     getField(row, mapping, "date"),
     getField(row, mapping, "time"),
+    musicct,
   );
 
   const parsedItems = parseItems(
@@ -347,7 +378,7 @@ function parseTransaction(row, mapping, seenNumbers) {
   }
 
   if (!address) errors.push("Billing address is missing.");
-  if (!phone) warnings.push("Phone number is missing.");
+  if (!phone && !musicct) warnings.push("Phone number is missing.");
 
   if (!/^[A-Z]{3}$/.test(currency)) {
     errors.push("Currency must be a three-letter code, such as USD.");
@@ -370,7 +401,7 @@ function parseTransaction(row, mapping, seenNumbers) {
     errors.push("Shipping cost must be a valid non-negative number.");
   }
 
-  if (!mapping.shippingCost || shippingValue === "") {
+  if (!musicct && (!mapping.shippingCost || shippingValue === "")) {
     warnings.push("Shipping cost was not supplied.");
   }
 
@@ -398,6 +429,18 @@ function parseTransaction(row, mapping, seenNumbers) {
   }
 
   return {
+    ...(musicct
+      ? {
+          verifiedPaymentStatus: /^paid$/i.test(
+            asText(getField(row, mapping, "verifiedPaymentStatus")),
+          )
+            ? "Paid"
+            : "",
+          cardLast4: asText(getField(row, mapping, "cardLast4")),
+          taxAmount: parseMoney(getField(row, mapping, "taxAmount")),
+          taxProvided: parseMoney(getField(row, mapping, "taxAmount")) !== null,
+        }
+      : {}),
     rowNumber: row.number,
     invoiceNumber,
     orderNumber: invoiceNumber,
@@ -477,7 +520,7 @@ async function readWorkbook(buffer, sheetName, websiteId = "lumzair") {
   worksheet.eachRow((row, rowNumber) => {
     if (rowNumber === 1 || !row.hasValues) return;
 
-    transactions.push(parseTransaction(row, mapping, seenNumbers));
+    transactions.push(parseTransaction(row, mapping, seenNumbers, websiteId));
   });
 
   return {
