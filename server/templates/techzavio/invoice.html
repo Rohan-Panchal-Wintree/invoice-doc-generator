@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Techzavio Invoice {{orderNumber}}</title><link rel="stylesheet" href="/template-assets/techzavio/invoice.css"></head>
+<body><main class="invoice">
+<section class="billing"><div>Billed To :</div><strong>{{customerName}}</strong>{{#if phone}}<div>{{phone}}</div>{{/if}}<div>{{customerEmail}}</div><div class="address">{{address}}</div></section>
+<section class="company">Company Name:<strong>PRIMESPHERE MARKET LTD</strong></section>
+<section class="details"><div>Date: <span id="invoice-date">{{date}}</span></div><div>ORDER NO: <strong>#{{padId orderNumber 9}}</strong></div></section>
+<section class="products"><table><colgroup><col style="width:54%"><col style="width:15%"><col style="width:15%"><col style="width:16%"></colgroup><thead><tr><th>PRODUCT DESCRIPTION</th><th>PRICE</th><th>QTY</th><th>TOTAL</th></tr></thead><tbody>{{#each items}}<tr><td>{{name}}</td><td>{{money unitPrice ../currency}}</td><td>{{quantity}}</td><td>{{money total ../currency}}</td></tr>{{/each}}</tbody></table>
+<div class="method"><span>Payment methods:</span><span>{{paymentMethod}}</span><span>{{money amount currency}}</span></div>
+<div class="summary"><div class="tracking">TRACKING ID:<strong>{{trackingDisplay}}</strong></div><div><div class="total"><b>TOTAL</b><strong>{{money amount currency}}</strong></div><div class="order-details">Order Details</div></div></div></section>
+<footer><a href="https://techzavio.com">techzavio.com</a><br>support@techzavio.com<br>+(44) 149 035 0132<br>Genniseos Sotiros Christou, 28<br>BLOCK B. Flat/Office 10 Asomatos,<br>4645, Limassol, Cyprus</footer>
+</main><script>const el=document.getElementById('invoice-date');const m=el.textContent.trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);if(m)el.textContent=m[3]+'-'+m[2]+'-'+m[1];</script></body></html>
