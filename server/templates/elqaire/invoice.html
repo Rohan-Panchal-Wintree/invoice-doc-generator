@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Elqaire Invoice {{orderNumber}}</title>
+    <link rel="stylesheet" href="/template-assets/elqaire/invoice.css" />
+  </head>
+  <body>
+    <main class="invoice">
+      <section class="details">
+        <div class="billing">
+          <b>Bill To</b>
+          <h2>{{customerName}}</h2>
+          <p>{{customerEmail}}</p>
+          <p class="address">{{address}}</p>
+          {{#if country}}
+          <p>{{country}}</p>
+          {{/if}}
+        </div>
+        <div class="metadata">
+          <h2>Elqaire</h2>
+          <dl>
+            <dt>Invoice ID:</dt>
+            <dd>ELQ-INV-{{invoiceDate}}-{{orderNumber}}</dd>
+            <dt>Order No:</dt>
+            <dd><b>{{orderNumber}}</b></dd>
+            <dt>Invoice Date:</dt>
+            <dd>{{shortDate invoiceDate}}</dd>
+            <dt>Currency:</dt>
+            <dd>{{currency}}</dd>
+            <dt>Status:</dt>
+            <dd>
+              {{#if (lookup this "verifiedPaymentStatus")}}{{lookup this
+              "verifiedPaymentStatus"}}{{else}}Unverified{{/if}}
+            </dd>
+          </dl>
+        </div>
+      </section>
+      <table>
+        <colgroup>
+          <col style="width: 57%" />
+          <col style="width: 16%" />
+          <col style="width: 11%" />
+          <col style="width: 16%" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>PRODUCT DESCRIPTION</th>
+            <th>PRICE</th>
+            <th>QTY</th>
+            <th>TOTAL</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{#each items}}
+          <tr>
+            <td>{{name}}</td>
+            <td>{{money unitPrice ../currency}}</td>
+            <td>{{quantity}}</td>
+            <td>{{money total ../currency}}</td>
+          </tr>
+          {{/each}}
+        </tbody>
+      </table>
+      <section class="payment">
+        <div class="tracking">
+          <b>Tracking ID</b><strong>{{trackingDisplay}}</strong>
+        </div>
+        <div class="card">
+          <b>Credit Card</b>
+          <p>Card Brand: <strong>{{paymentMethod}}</strong></p>
+          <p>
+            Last 4 Digits:
+            <strong
+              >{{#if (lookup this "cardLast4")}}{{lookup this
+              "cardLast4"}}{{else}}Not provided{{/if}}</strong
+            >
+          </p>
+        </div>
+        <div class="total">
+          <b>TOTAL</b><strong>{{money total currency}}</strong>
+        </div>
+      </section>
+      <footer>
+        <span>elqaire.com</span><span>support@elqaire.com</span
+        ><span
+          >Dardanelion, 3 BLOCK 1,<br />Flat/Office 301 Ypsonas, 4193, Limassol,
+          Cyprus</span
+        >
+      </footer>
+    </main>
+  </body>
+</html>
