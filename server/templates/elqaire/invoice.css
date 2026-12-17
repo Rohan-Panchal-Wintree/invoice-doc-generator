@@ -1,3 +1,216 @@
-@page{size:A4;margin:0}*{box-sizing:border-box}html,body{margin:0;color:#141414;font-family:Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact} .invoice{width:210mm;min-height:296mm;background:#eee url('/template-assets/elqaire/assets/background.png') center/100% 100% no-repeat;padding:82mm 13.5mm 28mm;position:relative;font-size:15px}.details{display:grid;grid-template-columns:48% 52%;margin:0 3mm 5mm;min-height:53mm;align-items:start}.billing{border-right:1.5px solid #c8c8c8;padding-right:10mm}.metadata{padding-left:10mm}.details h2{font-size:28px;margin:8px 0 13px}.metadata h2{margin:0 0 17px}.details p{margin:8px 0;overflow-wrap:anywhere}.address{white-space:pre-line}dl{display:grid;grid-template-columns:auto 1fr;gap:7px 8px;margin:0}dt{font-weight:bold}dd{margin:0;text-align:right;overflow-wrap:anywhere}table{width:100%;border-collapse:separate;border-spacing:2px 0;table-layout:fixed}th{background:#e9e7b1;padding:13px 8px;font-size:14px}th:first-child{text-align:left;padding-left:15px}td{background:#f4f4ef;padding:18px 8px;text-align:center;overflow-wrap:anywhere}td:first-child{text-align:left;font-weight:600;padding-left:15px}tbody tr:only-child td{height:34mm}.payment{display:grid;grid-template-columns:29% 36% 35%;border-top:1.5px solid #ccc;margin-top:9mm;padding:10mm 3mm 0;align-items:center}.tracking{border-right:1px solid #ccc;padding-right:8px}.tracking strong{display:block;font-size:28px;color:#555;margin-top:12px;overflow-wrap:anywhere}.card{padding:0 7mm}.card p{display:flex;justify-content:space-between;gap:5px;margin:12px 0;font-size:14px}.total{background:#e9e7b1;padding:18px}.total strong{display:block;text-align:right;font-size:25px;margin-top:8px;overflow-wrap:anywhere}footer{border-top:1.5px solid #ccc;margin:14mm 3mm 0;padding-top:8mm;display:grid;grid-template-columns:23% 32% 45%;align-items:center;font-size:14px}footer span+span{border-left:1px solid #ccc;padding-left:12px}footer span:last-child{font-size:11px}.draft-notice{position:absolute;top:4mm;left:14mm;right:14mm}
+@page {
+  size: A4;
+  margin: 0;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  color: #141414;
+  font-family: Arial, sans-serif;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.invoice {
+  width: 210mm;
+  min-height: 296mm;
+  background: #eee url("/template-assets/elqaire/assets/background.png")
+    center/100% 100% no-repeat;
+  padding: 82mm 13.5mm 28mm;
+  position: relative;
+  font-size: 15px;
+}
+.details {
+  display: grid;
+  grid-template-columns: 48% 52%;
+  margin: 0 3mm 5mm;
+  min-height: 53mm;
+  align-items: start;
+}
+.billing {
+  border-right: 1.5px solid #c8c8c8;
+  padding-right: 10mm;
+}
+.metadata {
+  padding-left: 10mm;
+}
+.details h2 {
+  font-size: 28px;
+  margin: 8px 0 13px;
+}
+.metadata h2 {
+  margin: 0 0 17px;
+}
+.details p {
+  margin: 8px 0;
+  overflow-wrap: anywhere;
+}
+.address {
+  white-space: pre-line;
+}
+dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 7px 8px;
+  margin: 0;
+}
+dt {
+  font-weight: bold;
+}
+dd {
+  margin: 0;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 2px 0;
+  table-layout: fixed;
+}
+th {
+  background: #e9e7b1;
+  padding: 13px 8px;
+  font-size: 14px;
+}
+th:first-child {
+  text-align: left;
+  padding-left: 15px;
+}
+td {
+  background: #f4f4ef;
+  padding: 18px 8px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+td:first-child {
+  text-align: left;
+  font-weight: 600;
+  padding-left: 15px;
+}
+tbody tr:only-child td {
+  height: 34mm;
+}
+.payment {
+  display: grid;
+  grid-template-columns: 29% 36% 35%;
+  border-top: 1.5px solid #ccc;
+  margin-top: 9mm;
+  padding: 10mm 3mm 0;
+  align-items: center;
+}
+.tracking {
+  border-right: 1px solid #ccc;
+  padding-right: 8px;
+}
+.tracking strong {
+  display: block;
+  font-size: 28px;
+  color: #555;
+  margin-top: 12px;
+  overflow-wrap: anywhere;
+}
+.card {
+  padding: 0 7mm;
+}
+.card p {
+  display: flex;
+  justify-content: space-between;
+  gap: 5px;
+  margin: 12px 0;
+  font-size: 14px;
+}
+.total {
+  background: #e9e7b1;
+  padding: 18px;
+}
+.total strong {
+  display: block;
+  text-align: right;
+  font-size: 25px;
+  margin-top: 8px;
+  overflow-wrap: anywhere;
+}
+footer {
+  border-top: 1.5px solid #ccc;
+  margin: 14mm 3mm 0;
+  padding-top: 8mm;
+  display: grid;
+  grid-template-columns: 23% 32% 45%;
+  align-items: center;
+  font-size: 14px;
+}
+footer span + span {
+  border-left: 1px solid #ccc;
+  padding-left: 12px;
+}
+footer span:last-child {
+  font-size: 11px;
+}
+.draft-notice {
+  position: absolute;
+  top: 4mm;
+  left: 14mm;
+  right: 14mm;
+}
 /* Keep all text below the upper-right decorative shape. */
-.invoice{padding-top:114mm;padding-bottom:13mm}.details{min-height:43mm;margin-bottom:4mm}.details h2{font-size:23px;margin:5px 0 9px}.metadata h2{margin:0 0 10px}.metadata{padding-left:7mm}.details p{margin:5px 0}dl{gap:4px 6px;font-size:13px;grid-template-columns:max-content minmax(0,1fr)}dd{min-width:0}.billing{padding-right:7mm}th{padding:9px 6px}td{padding:12px 6px}tbody tr:only-child td{height:22mm}.payment{margin-top:6mm;padding-top:6mm}.card p{margin:7px 0}.total{padding:12px}.total strong{font-size:23px}footer{margin-top:8mm;padding-top:5mm}
+.invoice {
+  padding-top: 114mm;
+  padding-bottom: 13mm;
+}
+.details {
+  min-height: 43mm;
+  margin-bottom: 4mm;
+}
+.details h2 {
+  font-size: 23px;
+  margin: 5px 0 9px;
+}
+.metadata h2 {
+  margin: 0 0 10px;
+}
+.metadata {
+  padding-left: 7mm;
+}
+.details p {
+  margin: 5px 0;
+}
+dl {
+  gap: 4px 6px;
+  font-size: 13px;
+  grid-template-columns: max-content minmax(0, 1fr);
+}
+dd {
+  min-width: 0;
+}
+.billing {
+  padding-right: 7mm;
+}
+th {
+  padding: 9px 6px;
+}
+td {
+  padding: 12px 6px;
+}
+tbody tr:only-child td {
+  height: 22mm;
+}
+.payment {
+  margin-top: 6mm;
+  padding-top: 6mm;
+}
+.card p {
+  margin: 7px 0;
+}
+.total {
+  padding: 12px;
+}
+.total strong {
+  font-size: 23px;
+}
+footer {
+  margin-top: 8mm;
+  padding-top: 5mm;
+}

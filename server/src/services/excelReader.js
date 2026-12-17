@@ -429,6 +429,14 @@ function parseTransaction(row, mapping, seenNumbers, websiteId) {
   }
 
   return {
+    ...(websiteId === "elqaire"
+      ? {
+          cardLast4: (() => {
+            const value = asText(getField(row, mapping, "cardLast4"));
+            return /^\d{1,4}$/.test(value) ? value.padStart(4, "0") : "";
+          })(),
+        }
+      : {}),
     ...(musicct
       ? {
           verifiedPaymentStatus: /^paid$/i.test(
