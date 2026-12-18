@@ -18,6 +18,7 @@ const HEADER_ALIASES = {
   items: ["product name", "products", "items"],
   shippingCost: ["shipping cost", "shippingcost"],
   trackingId: ["tracking id", "trackingid"],
+  cardLast4: ["last 4 digits", "card last 4", "last four digits", "last4", "card last4", "card last four", "last 4", "last 4 digits of card"],
 };
 
 async function loadWebsiteFields(websiteId) {
@@ -162,24 +163,15 @@ function parseDateTime(value, separateTime, musicct = false) {
 
   if (value instanceof Date && !Number.isNaN(value.getTime())) {
     date = [
-      musicct ? value.getUTCFullYear() : value.getFullYear(),
-      String((musicct ? value.getUTCMonth() : value.getMonth()) + 1).padStart(
-        2,
-        "0",
-      ),
-      String(musicct ? value.getUTCDate() : value.getDate()).padStart(2, "0"),
+      (musicct ? value.getUTCFullYear() : value.getFullYear()),
+      String((musicct ? value.getUTCMonth() : value.getMonth()) + 1).padStart(2, "0"),
+      String((musicct ? value.getUTCDate() : value.getDate())).padStart(2, "0"),
     ].join("-");
 
     time = [
-      String(musicct ? value.getUTCHours() : value.getHours()).padStart(2, "0"),
-      String(musicct ? value.getUTCMinutes() : value.getMinutes()).padStart(
-        2,
-        "0",
-      ),
-      String(musicct ? value.getUTCSeconds() : value.getSeconds()).padStart(
-        2,
-        "0",
-      ),
+      String((musicct ? value.getUTCHours() : value.getHours())).padStart(2, "0"),
+      String((musicct ? value.getUTCMinutes() : value.getMinutes())).padStart(2, "0"),
+      String((musicct ? value.getUTCSeconds() : value.getSeconds())).padStart(2, "0"),
     ].join(":");
   } else {
     const text = asText(value);
@@ -191,18 +183,11 @@ function parseDateTime(value, separateTime, musicct = false) {
       date = match[1];
       time = match[2] || "";
     } else if (musicct) {
-      const us = text.match(
-        /^(\d{1,2})[-/](\d{1,2})[-/](\d{4})(?:[ T](\d{1,2}):(\d{2})(?::(\d{2}))?)?$/,
-      );
+      const us = text.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})(?:[ T](\d{1,2}):(\d{2})(?::(\d{2}))?)?$/);
       if (us) {
         const [, month, day, year, hour, minute, second] = us;
         date = `${year}-${month.padStart(2, "0")}-${day.padStart(2, "0")}`;
-        if (
-          hour !== undefined &&
-          Number(hour) < 24 &&
-          Number(minute) < 60 &&
-          Number(second || 0) < 60
-        ) {
+        if (hour !== undefined && Number(hour) < 24 && Number(minute) < 60 && Number(second || 0) < 60) {
           time = `${hour.padStart(2, "0")}:${minute}:${second || "00"}`;
         }
       }
@@ -212,12 +197,8 @@ function parseDateTime(value, separateTime, musicct = false) {
   if (separateTime !== "" && separateTime != null) {
     if (separateTime instanceof Date) {
       time = [
-        String(
-          musicct ? separateTime.getUTCHours() : separateTime.getHours(),
-        ).padStart(2, "0"),
-        String(
-          musicct ? separateTime.getUTCMinutes() : separateTime.getMinutes(),
-        ).padStart(2, "0"),
+        String((musicct ? separateTime.getUTCHours() : separateTime.getHours())).padStart(2, "0"),
+        String((musicct ? separateTime.getUTCMinutes() : separateTime.getMinutes())).padStart(2, "0"),
       ].join(":");
     } else {
       const suppliedTime = asText(separateTime);
@@ -338,7 +319,7 @@ function parseItems(itemsValue, amount, shippingCost) {
   };
 }
 
-function parseTransaction(row, mapping, seenNumbers, websiteId) {
+function parseTransaction(row, mapping, seenNumbers, websiteId, fieldsConfig) {
   const musicct = websiteId === "musicct";
   const invoiceNumber = asText(getField(row, mapping, "invoiceNumber"));
 
@@ -429,26 +410,20 @@ function parseTransaction(row, mapping, seenNumbers, websiteId) {
   }
 
   return {
-    ...(websiteId === "elqaire"
-      ? {
-          cardLast4: (() => {
-            const value = asText(getField(row, mapping, "cardLast4"));
-            return /^\d{1,4}$/.test(value) ? value.padStart(4, "0") : "";
-          })(),
-        }
-      : {}),
-    ...(musicct
-      ? {
-          verifiedPaymentStatus: /^paid$/i.test(
-            asText(getField(row, mapping, "verifiedPaymentStatus")),
-          )
-            ? "Paid"
-            : "",
-          cardLast4: asText(getField(row, mapping, "cardLast4")),
-          taxAmount: parseMoney(getField(row, mapping, "taxAmount")),
-          taxProvided: parseMoney(getField(row, mapping, "taxAmount")) !== null,
-        }
-      : {}),
+    ...Object.fromEntries(
+      [...fieldsConfig.requiredFields, ...fieldsConfig.optionalFields]
+        .filter(({ key }) => !["__proto__", "constructor", "prototype", "paymentStatus", "orderStatus", "taxProvided"].includes(key))
+        .map(({ key }) => [key, asText(getField(row, mapping, key))]),
+    ),
+    cardLast4: (() => {
+      const value = asText(getField(row, mapping, "cardLast4"));
+      return /^\d{1,4}$/.test(value) ? value.padStart(4, "0") : "";
+    })(),
+    verifiedPaymentStatus: /^paid$/i.test(asText(getField(row, mapping, "verifiedPaymentStatus"))) ? "Paid" : "",
+    ...(musicct || mapping.taxAmount || [...fieldsConfig.requiredFields, ...fieldsConfig.optionalFields].some(({ key }) => key === "taxAmount") ? {
+      taxAmount: parseMoney(getField(row, mapping, "taxAmount")),
+      taxProvided: parseMoney(getField(row, mapping, "taxAmount")) !== null,
+    } : {}),
     rowNumber: row.number,
     invoiceNumber,
     orderNumber: invoiceNumber,
@@ -528,7 +503,7 @@ async function readWorkbook(buffer, sheetName, websiteId = "lumzair") {
   worksheet.eachRow((row, rowNumber) => {
     if (rowNumber === 1 || !row.hasValues) return;
 
-    transactions.push(parseTransaction(row, mapping, seenNumbers, websiteId));
+    transactions.push(parseTransaction(row, mapping, seenNumbers, websiteId, fieldsConfig));
   });
 
   return {

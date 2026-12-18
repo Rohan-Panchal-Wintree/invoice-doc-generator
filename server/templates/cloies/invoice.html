@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cloies invoice — {{orderNumber}}</title>
+    <link rel="stylesheet" href="/template-assets/cloies/invoice.css" />
+  </head>
+  <body>
+    <main class="invoice">
+      <header class="invoice-top">
+        <div class="heading">
+          <h1>INVOICE</h1>
+          <div class="number">
+            <span>INVOICE NO.</span><strong>{{orderNumber}}</strong>
+          </div>
+        </div>
+        <div class="invoice-meta">
+          <span class="type">CUSTOMER ORDER PAYMENT RECEIPT</span
+          ><span class="date"
+            ><small>DATE :</small>{{formatDate invoiceDate}}</span
+          >
+        </div>
+      </header>
+      <div class="details">
+        <section>
+          <h2 class="kicker">Billed to</h2>
+          <h3 class="customer">{{customerName}}</h3>
+          <div class="customer-line">{{address}}</div>
+          {{#if (lookup this "country")}}
+          <div class="customer-line">{{country}}</div>
+          {{/if}}
+          <div class="customer-line">{{customerEmail}}</div>
+          {{#if (lookup this "phone")}}
+          <div class="customer-line">{{phone}}</div>
+          {{/if}}
+        </section>
+        <section>
+          <h2 class="kicker">Payment details</h2>
+          <p class="status">✔ PAID IN FULL</p>
+          <div class="detail-line">
+            Card last 4:
+            <strong
+              >{{#if (lookup this "cardLast4")}}{{lookup this
+              "cardLast4"}}{{else}}Not provided{{/if}}</strong
+            >
+          </div>
+          <div class="detail-line">
+            Tracking ID: <strong>{{trackingDisplay}}</strong>
+          </div>
+          <div class="detail-line">Currency: <strong>{{currency}}</strong></div>
+        </section>
+      </div>
+      <section class="order">
+        <h2 class="kicker">Order summary</h2>
+        <table>
+          <colgroup>
+            <col style="width: 57%" />
+            <col style="width: 9%" />
+            <col style="width: 17%" />
+            <col style="width: 17%" />
+          </colgroup>
+          <thead>
+            <tr>
+              <th>PRODUCT</th>
+              <th>QTY</th>
+              <th>UNIT PRICE</th>
+              <th>AMOUNT</th>
+            </tr>
+          </thead>
+          <tbody>
+            {{#each items}}
+            <tr>
+              <td>{{name}}</td>
+              <td>{{quantity}}</td>
+              <td>{{money unitPrice ../currency}}</td>
+              <td>{{money total ../currency}}</td>
+            </tr>
+            {{/each}}
+          </tbody>
+        </table>
+      </section>
+      <section class="totals">
+        <div class="brand">
+          <strong>PAYMENT BRAND</strong><span>{{paymentMethod}}</span>
+        </div>
+        <div>
+          <div class="subtotal">
+            <strong>SUBTOTAL</strong><span>{{money subtotal currency}}</span>
+          </div>
+          <div class="grand">
+            <strong>ORDER TOTAL</strong><b>{{money total currency}}</b>
+          </div>
+        </div>
+      </section>
+      <footer class="company-footer">
+        <strong>BRIGHTHUB ONLINE LIMITED</strong>
+        <p>
+          Kerkyras, 19, Ithaki Mansions, Elaion 2, B 16th Floor, 3107, Limassol,
+          Cyprus<br />support@cloeis.com | cloeis.com
+        </p>
+      </footer>
+      <div class="thanks">
+        <strong>THANK YOU FOR YOUR ORDER</strong>
+        <p>We appreciate your purchase from Cloies.</p>
+      </div>
+    </main>
+  </body>
+</html>

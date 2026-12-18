@@ -1,0 +1,158 @@
+{
+  "website": "cloies",
+  "name": "Cloies",
+  "requiredFields": [
+    {
+      "key": "invoiceNumber",
+      "label": "Invoice / Order Number",
+      "excelHeader": "invoice Number",
+      "aliases": [
+        "Order Number",
+        "Order No",
+        "Order ID",
+        "Invoice No"
+      ]
+    },
+    {
+      "key": "date",
+      "label": "Transaction Date",
+      "excelHeader": "Date (MSK)",
+      "aliases": [
+        "Invoice Date",
+        "Order Date",
+        "Transaction Date",
+        "Date"
+      ]
+    },
+    {
+      "key": "customerName",
+      "label": "Customer Name",
+      "excelHeader": "Name",
+      "aliases": [
+        "Customer Name",
+        "Full Name",
+        "Name"
+      ]
+    },
+    {
+      "key": "customerEmail",
+      "label": "Customer Email",
+      "excelHeader": "E-mail",
+      "aliases": [
+        "Customer Email",
+        "Email",
+        "Email Address"
+      ]
+    },
+    {
+      "key": "address",
+      "label": "Billing Address",
+      "excelHeader": "Billing address",
+      "aliases": [
+        "Billing Address",
+        "Customer Address",
+        "Address"
+      ]
+    },
+    {
+      "key": "currency",
+      "label": "Currency",
+      "excelHeader": "Currency",
+      "aliases": [
+        "Currency",
+        "Currency Code"
+      ]
+    },
+    {
+      "key": "amount",
+      "label": "Transaction Amount",
+      "excelHeader": "Amount",
+      "aliases": [
+        "Total",
+        "Amount",
+        "Order Total"
+      ]
+    },
+    {
+      "key": "items",
+      "label": "Products / Services",
+      "excelHeader": "Product name",
+      "aliases": [
+        "Product",
+        "Product Name",
+        "Item Name",
+        "Description"
+      ]
+    }
+  ],
+  "optionalFields": [
+    {
+      "key": "phone",
+      "label": "Phone",
+      "excelHeader": "Phone",
+      "aliases": [
+        "Phone",
+        "Phone Number",
+        "Customer Phone"
+      ]
+    },
+    {
+      "key": "country",
+      "label": "Country",
+      "excelHeader": "Country",
+      "aliases": [
+        "Country",
+        "Billing Country"
+      ]
+    },
+    {
+      "key": "paymentMethod",
+      "label": "Card Type / Payment Method",
+      "excelHeader": "Card type",
+      "aliases": [
+        "Payment Method",
+        "Payment Brand",
+        "Card Brand"
+      ]
+    },
+    {
+      "key": "time",
+      "label": "Transaction Time",
+      "excelHeader": "Time"
+    },
+    {
+      "key": "shippingCost",
+      "label": "Shipping Cost",
+      "excelHeader": "shippingCost"
+    },
+    {
+      "key": "trackingId",
+      "label": "Tracking ID",
+      "excelHeader": "trackingId",
+      "aliases": [
+        "Tracking ID",
+        "Tracking Number",
+        "Tracking"
+      ]
+    },
+    {
+      "key": "cardLast4",
+      "label": "Last 4 Digits",
+      "excelHeader": "Last 4 Digits",
+      "aliases": [
+        "Card Last 4",
+        "Last 4",
+        "Last Four Digits",
+        "Card Last Four",
+        "Last 4 Digits",
+        "Card Last4",
+        "Last4"
+      ]
+    },
+    {
+      "key": "verifiedPaymentStatus",
+      "label": "Verified payment status",
+      "excelHeader": "Verified Payment Status"
+    }
+  ]
+}

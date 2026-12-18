@@ -1,0 +1,277 @@
+@page {
+  size: A4;
+  margin: 0;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  padding: 0;
+  color: #142438;
+  font:
+    14px/1.42 Arial,
+    Helvetica,
+    sans-serif;
+}
+body {
+  background: #eef1f4;
+}
+.invoice {
+  width: 210mm;
+  min-height: 296.8mm;
+  margin: 0 auto;
+  padding: 211px 73px 24px;
+  background: #fff url("/template-assets/cloies/assets/background.png")
+    no-repeat top center / 210mm auto;
+  position: relative;
+}
+.draft {
+  font-size: 11px;
+  color: #677888;
+  text-align: center;
+  margin: -22px 0 8px;
+  font-weight: 700;
+  letter-spacing: 0.035em;
+}
+.invoice-top {
+  background: #142438;
+  color: white;
+}
+.heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 14px 6px;
+  min-height: 64px;
+}
+.heading h1 {
+  margin: 0;
+  font-size: 38px;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+}
+.number {
+  text-align: right;
+  min-width: 0;
+}
+.number span {
+  display: block;
+  font-size: 14px;
+  font-weight: bold;
+}
+.number strong {
+  font-size: 34px;
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+}
+.invoice-meta {
+  border-top: 2px solid #14928b;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 14px;
+  gap: 12px;
+}
+.invoice-meta .type {
+  font-size: 10px;
+  font-weight: bold;
+  color: #a0d1d0;
+}
+.date {
+  font-size: 17px;
+  text-transform: uppercase;
+  text-align: right;
+}
+.date small {
+  font-size: 11px;
+  margin-right: 8px;
+}
+.details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 22px;
+  border: 1px solid #d4dce1;
+  break-inside: avoid;
+}
+.details section {
+  min-width: 0;
+  min-height: 170px;
+  padding: 12px 13px;
+  background: #eff2f7;
+  overflow-wrap: anywhere;
+}
+.details section + section {
+  background: #e8f3f2;
+  border-left: 1px solid #d4dce1;
+}
+.kicker {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: bold;
+  color: #138e88;
+  text-transform: uppercase;
+}
+.customer {
+  font-size: 23px;
+  line-height: 1.15;
+  margin: 7px 0 4px;
+}
+.customer-line {
+  color: #263849;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.status {
+  margin: 7px 0 8px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #1d805f;
+}
+.detail-line {
+  margin: 6px 0;
+  font-size: 15px;
+}
+.detail-line strong {
+  font-size: 16px;
+}
+.order {
+  margin-top: 16px;
+}
+.order .kicker {
+  margin-left: -8px;
+  margin-bottom: 8px;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  table-layout: fixed;
+  border: 1px solid #d4dce1;
+}
+th {
+  font-size: 11px;
+  text-align: left;
+  background: #14978e;
+  color: #fff;
+  padding: 12px;
+}
+th:nth-child(n + 2),
+td:nth-child(n + 2) {
+  text-align: center;
+}
+td {
+  padding: 16px 10px;
+  vertical-align: middle;
+  font-size: 17px;
+  border-bottom: 1px solid #d4dce1;
+  overflow-wrap: anywhere;
+}
+td:first-child {
+  font-weight: 700;
+  padding-left: 12px;
+}
+td:last-child {
+  font-weight: 700;
+}
+tbody tr:first-child td {
+  height: 119px;
+}
+tbody tr {
+  break-inside: avoid;
+}
+.totals {
+  margin-top: 48px;
+  background: #eff2f7;
+  border: 1px solid #d4dce1;
+  display: grid;
+  grid-template-columns: 58% 42%;
+  min-height: 132px;
+  break-inside: avoid;
+}
+.brand,
+.subtotal,
+.grand {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+  padding: 16px 18px;
+}
+.brand {
+  align-items: flex-start;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 9px 24px;
+}
+.brand strong,
+.subtotal strong {
+  color: #138e88;
+  font-size: 17px;
+}
+.brand span,
+.subtotal span {
+  font-size: 17px;
+  overflow-wrap: anywhere;
+}
+.subtotal {
+  border-bottom: 2px solid #14978e;
+  padding: 16px 12px;
+}
+.grand {
+  align-items: baseline;
+  padding: 16px 12px;
+}
+.grand strong {
+  font-size: 16px;
+}
+.grand b {
+  font-size: 26px;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.company-footer {
+  margin-top: 28px;
+  background: #142438;
+  color: #e7edf5;
+  text-align: center;
+  padding: 17px 16px 14px;
+  break-inside: avoid;
+}
+.company-footer strong {
+  display: block;
+  color: white;
+  font-size: 15px;
+  margin-bottom: 22px;
+}
+.company-footer p {
+  margin: 0;
+  font-size: 11px;
+}
+.thanks {
+  text-align: center;
+  margin-top: 15px;
+  break-inside: avoid;
+}
+.thanks strong {
+  font-size: 13px;
+}
+.thanks p {
+  margin: 5px 0 0;
+  color: #677888;
+  font-size: 11px;
+}
+@media print {
+  body {
+    background: white;
+  }
+  .invoice {
+    margin: 0;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  thead {
+    display: table-header-group;
+  }
+}
