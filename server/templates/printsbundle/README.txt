@@ -1,0 +1,1 @@
+Copy the printsbundle folder into server/templates/ and restart the server. Existing website files are unchanged. Email is a generated preview, not a sent record. Payment confirmation wording requires verified payment data. The displayed attachment uses the generated filename and size. Price column displays line totals. Browser rendering and live integration have not been tested.
