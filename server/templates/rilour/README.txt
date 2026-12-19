@@ -1,0 +1,1 @@
+Install rilour in server/templates/. Restart backend. Shipping required. Email is a generated preview, not a sent record. Payment wording requires verified payment status. Product variants should be included in product names if no separate variant field is available. Track Order is a visual label, not a live tracking link.
